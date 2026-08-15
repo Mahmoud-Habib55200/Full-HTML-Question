@@ -211,11 +211,13 @@
   function openSidebar() {
     dom.sidebar.classList.add('is-open');
     dom.sidebarOverlay.classList.add('is-visible');
+    document.body.classList.add('no-scroll');
   }
 
   function closeSidebar() {
     dom.sidebar.classList.remove('is-open');
     dom.sidebarOverlay.classList.remove('is-visible');
+    document.body.classList.remove('no-scroll');
   }
 
   function closeSidebarOnMobile() {
