@@ -163,6 +163,7 @@
       buildLevelPills();
       buildTopicList();
       renderQuestions();
+      closeSidebarOnMobile();
     });
 
     dom.topicList.addEventListener('click', function (e) {
@@ -182,6 +183,7 @@
       buildLevelPills();
       buildTopicList();
       renderQuestions();
+      closeSidebarOnMobile();
     });
 
     dom.resetProgressBtn.addEventListener('click', function () {
