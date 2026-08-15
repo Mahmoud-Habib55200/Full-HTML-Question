@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بنك أسئلة HTML | Habib Academy</title>
+  <meta name="description" content="مرجع شامل لأسئلة وإجابات HTML لطلاب Habib Academy، مصنّف حسب الموضوع والمستوى.">
+  <meta name="author" content="Habib Academy">
+
+  <!-- خطوط عربية من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== الهيدر العلوي ===================== -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+        <div class="brand-text">
+          <h1>بنك أسئلة HTML <span class="brand-academy">Habib Academy</span></h1>
+          <p>مرجعك الشامل لإتقان HTML من الصفر للاحتراف</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="filtersToggle" class="btn-filters-toggle" type="button" aria-label="إظهار الفلاتر">
+          <span aria-hidden="true">☰</span>
+          <span>الفلاتر</span>
+        </button>
+
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="تبديل الوضع الليلي والنهاري">
+          <span class="theme-icon" id="themeIcon">🌙</span>
+          <span class="theme-label" id="themeLabel">الوضع الليلي</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== هيكل الصفحة: شريط جانبي + محتوى ===================== -->
+  <div class="app-shell container">
+
+    <!-- الطبقة الخلفية عند فتح الفلاتر على الموبايل -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="أدوات البحث والفلترة">
+      <div class="sidebar-head">
+        <span class="sidebar-title">🎛️ البحث والفلاتر</span>
+        <button id="sidebarCloseBtn" class="sidebar-close" type="button" aria-label="إغلاق الفلاتر">✕</button>
+      </div>
+
+      <!-- تتبّع التقدّم -->
+      <div class="sidebar-section">
+        <div class="progress-head">
+          <span class="progress-title">تقدّمك</span>
+          <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+        <div class="progress-footer">
+          <span><strong id="progressCount">0</strong> من <span id="progressTotal">0</span> سؤال</span>
+          <button id="resetProgressBtn" class="link-btn" type="button">إعادة تعيين</button>
+        </div>
+      </div>
+
+      <!-- البحث -->
+      <div class="sidebar-section">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="text" id="searchInput" placeholder="ابحث بكلمة مفتاحية...">
+        </div>
+      </div>
+
+      <!-- فلترة بالمستوى -->
+      <div class="sidebar-section">
+        <h3 class="filter-title">المستوى</h3>
+        <div class="level-pills" id="levelPills"></div>
+      </div>
+
+      <!-- فلترة بالموضوع -->
+      <div class="sidebar-section sidebar-section-grow">
+        <h3 class="filter-title">الموضوع</h3>
+        <ul class="topic-list" id="topicList"></ul>
+      </div>
+
+      <button id="clearFiltersBtn" class="btn-clear-all" type="button">مسح كل الفلاتر</button>
+    </aside>
+
+    <main class="content" id="main">
+      <div class="content-toolbar">
+        <p class="results-summary" id="resultsSummary" aria-live="polite">
+          عرض <strong id="visibleCount">0</strong> من إجمالي <strong id="totalCount">0</strong> سؤال
+        </p>
+      </div>
+
+      <section id="questionsContainer" class="questions-grid" aria-label="قائمة الأسئلة"></section>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <span class="empty-icon" aria-hidden="true">🔎</span>
+        <h3>لا توجد أسئلة مطابقة</h3>
+        <p>جرّب تغيير كلمة البحث أو الفلاتر المستخدمة.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- زر العودة للأعلى -->
+  <button id="scrollTopBtn" class="scroll-top-btn" type="button" aria-label="العودة لأعلى الصفحة" hidden>⬆</button>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>صُنع بـ ❤️ لطلاب <strong>Habib Academy</strong> — مرجع أسئلة HTML</p>
+      <p class="footer-copyright">© <span id="currentYear"></span> جميع الحقوق محفوظة لـ Habib Academy</p>
+    </div>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
